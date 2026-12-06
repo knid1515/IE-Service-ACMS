@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IE Service ACMS</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: system-ui, sans-serif; background: #eef6ff; color: #083b91; }
+        main { max-width: 900px; margin: auto; padding: 16px; text-align: center; }
+        img { width: 100%; max-height: 65vh; max-height: 65dvh; object-fit: contain; border-radius: 18px; }
+        button, a { display: inline-block; padding: 14px 24px; border: 0; border-radius: 12px; background: #0755b5; color: white; font: inherit; text-decoration: none; cursor: pointer; }
+        iframe { position: fixed; inset: 40px 0 0; width: 100%; height: calc(100% - 40px); height: calc(100dvh - 40px); border: 0; background: white; }
+        #toolbar { height: 40px; display: flex; justify-content: flex-end; align-items: center; padding: 0 8px; }
+        #toolbar a { padding: 5px 12px; font-size: 13px; }
+        [hidden] { display: none !important; }
+    </style>
+</head>
+<body>
+    <main id="landing">
+        <img src="cover.jpeg" alt="IE Service ล้างแอร์">
+        <h1>IE Service ACMS</h1>
+        <p id="status" role="status">กำลังเปิดโปรแกรม...</p>
+        <button id="retry" hidden>ลองเปิดอีกครั้ง</button>
+        <a id="direct" hidden target="_blank" rel="noopener noreferrer">เปิดโปรแกรมโดยตรง</a>
+        <p>พัฒนาโดย ครูกฤตัชญ์ ทัศนศร</p>
+    </main>
+    <nav id="toolbar" hidden><a id="external" target="_blank" rel="noopener noreferrer">เปิดโดยตรง ↗</a></nav>
+    <iframe id="app" title="IE Service ACMS" hidden></iframe>
+    <script>
+        const WEB_APP_URL = 'PASTE_GOOGLE_APPS_SCRIPT_EXEC_URL_HERE';
+        const frame = document.getElementById('app');
+        const status = document.getElementById('status');
+        const retry = document.getElementById('retry');
+        const direct = document.getElementById('direct');
+        function start() {
+            if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(WEB_APP_URL)) {
+                status.textContent = 'กรุณาตั้งค่า WEB_APP_URL ในไฟล์ index.html ก่อนใช้งาน';
+                return;
+            }
+            direct.href = WEB_APP_URL;
+            direct.hidden = false;
+            retry.hidden = false;
+            document.getElementById('external').href = WEB_APP_URL;
+            document.getElementById('toolbar').hidden = false;
+            frame.src = WEB_APP_URL;
+            frame.hidden = false;
+            document.getElementById('landing').hidden = true;
+        }
+        retry.addEventListener('click', start);
+        start();
+    </script>
+</body>
+</html>
